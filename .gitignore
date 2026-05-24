@@ -8,6 +8,7 @@ venv/
 ENV/
 .env
 .env.*
+!.env.example
 
 # Flask instance folder
 instance/
