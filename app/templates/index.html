@@ -1,0 +1,57 @@
+\
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <h1>Your Smart Learning & Scholarship Coach</h1>
+    <p>Plan your learning, prepare for interviews, improve English, and track your progress.</p>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Tasks</h3>
+        <p>{{ total_tasks }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Completed</h3>
+        <p>{{ completed_tasks }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Pending</h3>
+        <p>{{ pending_tasks }}</p>
+    </div>
+</div>
+
+<div class="grid-2">
+    <section class="card">
+        <h2>Recent Goals</h2>
+        {% if goals %}
+            {% for goal in goals[:5] %}
+                <div class="item">
+                    <strong>{{ goal.title }}</strong>
+                    <span>{{ goal.category }} · {{ goal.current_level }} · {{ goal.daily_minutes }} min/day</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No goals yet. Create your first goal.</p>
+        {% endif %}
+        <a class="button" href="{{ url_for('goals') }}">Create Goal</a>
+    </section>
+
+    <section class="card">
+        <h2>Today / Recent Tasks</h2>
+        {% if tasks %}
+            {% for task in tasks %}
+                <div class="item">
+                    <strong>{{ task.title }}</strong>
+                    <span>Priority {{ task.priority }} · Difficulty {{ task.difficulty }} · {{ task.status }}</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No tasks yet.</p>
+        {% endif %}
+        <a class="button" href="{{ url_for('tasks') }}">View Tasks</a>
+    </section>
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+\
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Study Tasks</h1>
+
+<section class="card">
+    {% for task in tasks %}
+        <div class="task {{ task.status }}">
+            <div>
+                <strong>{{ task.title }}</strong>
+                <span>
+                    Skill: {{ task.skill }} · Difficulty: {{ task.difficulty }} ·
+                    Priority: {{ task.priority }} · {{ task.estimated_minutes }} min ·
+                    Due: {{ task.due_date or "No date" }}
+                </span>
+            </div>
+            <div class="actions">
+                {% if task.status == "pending" %}
+                    <a class="small-button" href="{{ url_for('mark_task_done', task_id=task.id) }}">Done</a>
+                {% else %}
+                    <a class="small-button secondary" href="{{ url_for('mark_task_pending', task_id=task.id) }}">Pending</a>
+                {% endif %}
+                <a class="small-button danger" href="{{ url_for('delete_task', task_id=task.id) }}">Delete</a>
+            </div>
+        </div>
+    {% else %}
+        <p>No tasks yet. Create a goal first.</p>
+    {% endfor %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+\
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Learning Goals</h1>
+
+<section class="card">
+    <h2>Create a New Goal</h2>
+    <form method="POST" class="form">
+        <label>Goal title</label>
+        <input name="title" placeholder="Example: Prepare for TOEFL, Learn Python, Scholarship interview practice">
+
+        <label>Category</label>
+        <select name="category">
+            <option>English</option>
+            <option>Programming</option>
+            <option>Mathematics</option>
+            <option>Scholarship</option>
+            <option>AI</option>
+            <option>General</option>
+        </select>
+
+        <label>Current level</label>
+        <select name="current_level">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <label>Daily study time in minutes</label>
+        <input name="daily_minutes" type="number" value="60" min="15">
+
+        <label>Deadline optional</label>
+        <input name="deadline" type="date">
+
+        <button type="submit">Create Smart Plan</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Saved Goals</h2>
+    {% for goal in goals %}
+        <div class="item">
+            <strong>{{ goal.title }}</strong>
+            <span>{{ goal.category }} · {{ goal.current_level }} · {{ goal.daily_minutes }} minutes/day</span>
+        </div>
+    {% else %}
+        <p>No goals saved yet.</p>
+    {% endfor %}
+</section>
+
+{% endblock %}
